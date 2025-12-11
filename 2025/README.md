@@ -14,5 +14,5 @@ Completed: 4/12
 -   [Day 08](https://github.com/ssynowiec/AdventOfCode/tree/main/2025/Day%2008)
 -   [Day 09](https://github.com/ssynowiec/AdventOfCode/tree/main/2025/Day%2009) ⭐
 -   [Day 10](https://github.com/ssynowiec/AdventOfCode/tree/main/2025/Day%2010)
--   Day 11
+-   [Day 11](https://github.com/ssynowiec/AdventOfCode/tree/main/2025/Day%2011) ⭐
 -   Day 12
