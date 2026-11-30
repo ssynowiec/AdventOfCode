@@ -26,7 +26,7 @@ export const ${name} = (input: string): number => {
 const test = `import { partOne } from './part-one';
 import { partTwo } from './part-two';
 
-const example = __dirname + '/test.data.txt';
+const example = \`\${__dirname}/test.data.txt\`;
 
 describe('Day ${dd}', () => {
 	const expected1 = 0; // TODO: from the puzzle

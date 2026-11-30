@@ -4,7 +4,15 @@ import { DIRS4, inBounds, neighbors, parseGrid } from './grid';
 import { sum } from './sum';
 
 test('colsToRows transposes', () => {
-	expect(colsToRows([[1, 2], [3, 4]])).toEqual([[1, 3], [2, 4]]);
+	expect(
+		colsToRows([
+			[1, 2],
+			[3, 4],
+		]),
+	).toEqual([
+		[1, 3],
+		[2, 4],
+	]);
 });
 
 test('sum', () => {
@@ -22,8 +30,14 @@ test('gcd / lcm', () => {
 });
 
 test('parseGrid', () => {
-	expect(parseGrid(['ab', 'cd'])).toEqual([['a', 'b'], ['c', 'd']]);
-	expect(parseGrid(['12', '34'], Number)).toEqual([[1, 2], [3, 4]]);
+	expect(parseGrid(['ab', 'cd'])).toEqual([
+		['a', 'b'],
+		['c', 'd'],
+	]);
+	expect(parseGrid(['12', '34'], Number)).toEqual([
+		[1, 2],
+		[3, 4],
+	]);
 	expect(parseGrid(['.#'], (ch, [r, c]) => `${ch}${r}${c}`)).toEqual([['.00', '#01']]);
 });
 
@@ -36,8 +50,15 @@ test('inBounds', () => {
 
 test('neighbors respects edges and diagonals', () => {
 	const g = parseGrid(['abc', 'def', 'ghi']);
-	expect(neighbors(g, [0, 0])).toEqual([[0, 1], [1, 0]]);
-	expect(neighbors(g, [0, 0], true)).toEqual([[0, 1], [1, 1], [1, 0]]);
+	expect(neighbors(g, [0, 0])).toEqual([
+		[0, 1],
+		[1, 0],
+	]);
+	expect(neighbors(g, [0, 0], true)).toEqual([
+		[0, 1],
+		[1, 1],
+		[1, 0],
+	]);
 	expect(neighbors(g, [1, 1])).toHaveLength(DIRS4.length);
 	expect(neighbors(g, [1, 1], true)).toHaveLength(8);
 });
