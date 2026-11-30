@@ -1,0 +1,47 @@
+# Checks the 2026 tooling and shared helpers only. Puzzle inputs are never committed,
+# so day tests are not run here, and day-only commits do not trigger this workflow.
+name: Tooling 2026
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'shared/**'
+      - '2026/scripts/**'
+      - '2026/biome.json'
+      - '2026/package.json'
+      - '2026/pnpm-lock.yaml'
+      - '2026/tsconfig.json'
+      - '2026/vitest.config.mts'
+      - '.github/workflows/tooling-2026.yml'
+  pull_request:
+    paths:
+      - 'shared/**'
+      - '2026/scripts/**'
+      - '2026/biome.json'
+      - '2026/package.json'
+      - '2026/pnpm-lock.yaml'
+      - '2026/tsconfig.json'
+      - '2026/vitest.config.mts'
+      - '.github/workflows/tooling-2026.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: 2026/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: 2026/.nvmrc
+          cache: pnpm
+          cache-dependency-path: 2026/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm exec vitest run shared # only shared helpers; day tests need uncommitted data
