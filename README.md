@@ -15,6 +15,8 @@ For each edition I create a new folder with name `YYYY`, where YYYY is a specifi
 
 For each puzzle, there is a directory `YYYY/Day DD`, where DD is number of the day.
 
+Since 2026 reusable helpers (`readFile`, `parseGrid`, `neighbors`, `gcd`/`lcm`, …) live in [`shared/`](https://github.com/ssynowiec/AdventOfCode/tree/main/shared) and are imported as `@shared/<file>`. Earlier years keep their own copies.
+
 <!-- Each puzzle has two levels, inside the folder, there are two files with my solutions, `part-one.js` and `part-two.js` and `test.js` wich testing my solution with example data and prints the results for the production input if test is passed. -->
 
 <!-- In each puzzle I import data from `data.txt` wich includes input data downloaded from `https://adventofcode.com/YYYY/day/D/input` and `test.data.txt` wich are in the content of the task for every day `https://adventofcode.com/YYYY/day/D` -->
@@ -27,3 +29,4 @@ For each puzzle, there is a directory `YYYY/Day DD`, where DD is number of the d
 | [2023](https://github.com/ssynowiec/AdventOfCode/tree/main/2023) | `not completed` | 9/25 (38%) | ❌  |
 | [2024](https://github.com/ssynowiec/AdventOfCode/tree/main/2024) | `not completed` | 7/25 (28%) | ❌  |
 | [2025](https://github.com/ssynowiec/AdventOfCode/tree/main/2025) | `in progress`   | 4/12       | 🏗️  |
+| [2026](https://github.com/ssynowiec/AdventOfCode/tree/main/2026) | `in progress`   | 0/12       | 🏗️  |
