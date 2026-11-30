@@ -21,6 +21,18 @@ Since 2026 reusable helpers (`readFile`, `parseGrid`, `neighbors`, `gcd`/`lcm`, 
 
 <!-- In each puzzle I import data from `data.txt` wich includes input data downloaded from `https://adventofcode.com/YYYY/day/D/input` and `test.data.txt` wich are in the content of the task for every day `https://adventofcode.com/YYYY/day/D` -->
 
+## Tooling
+
+Formatting and linting use [Biome](https://biomejs.dev/) from the repo root (years before 2026 are excluded in `biome.json`):
+
+```sh
+pnpm install   # in the repo root: installs Biome and enables the pre-commit hook (.githooks/pre-commit)
+pnpm format    # format everything in scope
+pnpm lint      # check without writing
+```
+
+The pre-commit hook formats staged files and blocks the commit on lint errors it cannot fix. Puzzle inputs and example inputs are never committed (see `.gitignore`).
+
 ## Progress
 
 | Year                                                             | Status          | Progress   |     |

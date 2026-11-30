@@ -1,17 +1,8 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-	"vcs": { "enabled": false },
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
 	"files": {
-		"includes": [
-			"Day */**/*.ts",
-			"scripts/**",
-			"*.ts",
-			"*.mts",
-			"*.json",
-			"../shared/**",
-			"!**/node_modules",
-			"!**/*.data.txt"
-		]
+		"includes": ["**", "!2022", "!2023", "!2024", "!2025", "!.idea", "!.history", "!**/node_modules", "!**/*.data.txt"]
 	},
 	"formatter": { "indentStyle": "tab", "lineWidth": 120 },
 	"javascript": {
@@ -20,7 +11,7 @@
 	"assist": { "actions": { "source": { "organizeImports": "off" } } },
 	"overrides": [
 		{
-			"includes": ["Day */**"],
+			"includes": ["20*/Day */**"],
 			"linter": {
 				"rules": {
 					"style": { "useConst": "off" },
