@@ -31,6 +31,8 @@ test('gcd / lcm', () => {
 	expect(lcm(0, 6)).toBe(0);
 	expect(gcdAll([12, 18, 24])).toBe(6);
 	expect(lcmAll([2, 3, 4, 5])).toBe(60);
+	expect(gcdAll([])).toBe(0);
+	expect(lcmAll([])).toBe(1);
 });
 
 test('parseGrid', () => {
@@ -103,6 +105,7 @@ test('bigint gcd / lcm are exact beyond 2^53', () => {
 	expect(lcmBig(4n, 6n)).toBe(12n);
 	expect(lcmBig(0n, 6n)).toBe(0n);
 	expect(lcmAllBig([2n, 3n, 4n, 5n])).toBe(60n);
+	expect(lcmAllBig([])).toBe(1n);
 	const a = 9007199254740993n; // 2^53 + 1
 	expect(lcmBig(a, 2n)).toBe(a * 2n);
 });

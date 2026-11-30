@@ -22,7 +22,9 @@ export const updateProgress = () => {
 		const dd = String(d).padStart(2, '0');
 		const s = stars(d);
 		if (s === null) return `-   Day ${dd}`;
-		return `-   ${s === 2 ? '✅ ' : ''}[Day ${dd}](${REPO}/Day%20${dd})${s ? ` ${'⭐'.repeat(s)}` : ''}`;
+		const mark = s === 2 ? '✅ ' : '';
+		const starsText = s ? ` ${'⭐'.repeat(s)}` : '';
+		return `-   ${mark}[Day ${dd}](${REPO}/Day%20${dd})${starsText}`;
 	});
 	const readme = readFileSync('README.md', 'utf-8');
 	const [head, rest] = readme.split(START);
@@ -32,9 +34,11 @@ export const updateProgress = () => {
 
 	// keep the year's row in the root README table in sync
 	const root = readFileSync(ROOT_README, 'utf-8');
-	const row = new RegExp(`^\\| \\[${YEAR}\\]\\(.*$`, 'm');
+	const row = new RegExp(String.raw`^\| \[${YEAR}\]\(.*$`, 'm');
 	const status = done === TOTAL_DAYS ? '`completed`  ' : '`in progress`';
-	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${`${done}/${TOTAL_DAYS}`.padEnd(10)} | ${done === TOTAL_DAYS ? '✅' : '🏗️'}  |`;
+	const ratio = `${done}/${TOTAL_DAYS}`.padEnd(10);
+	const icon = done === TOTAL_DAYS ? '✅' : '🏗️';
+	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${ratio} | ${icon}  |`;
 	// a new year has no row yet: append it after the last year row
 	const lastRow = [...root.matchAll(/^\| \[\d{4}\]\(.*$/gm)].at(-1)?.[0];
 	const hasRow = row.test(root);
