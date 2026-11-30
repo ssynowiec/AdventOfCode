@@ -5,9 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { updateProgress } from './progress';
+import { TOTAL_DAYS } from './year';
 
 const n = Number(process.argv[2]);
-if (!Number.isInteger(n) || n < 1 || n > 25) throw new Error('Usage: pnpm check <1-25>');
+if (!Number.isInteger(n) || n < 1 || n > TOTAL_DAYS) throw new Error(`Usage: pnpm check <1-${TOTAL_DAYS}>`);
 const dir = `Day ${String(n).padStart(2, '0')}`;
 const readmePath = `${dir}/README.md`;
 if (!existsSync(readmePath)) throw new Error(`${dir} does not exist (pnpm new ${n})`);

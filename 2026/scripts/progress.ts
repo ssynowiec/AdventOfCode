@@ -1,7 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { REPO_URL, YEAR } from './year';
+import { REPO_URL, TOTAL_DAYS, YEAR } from './year';
 
-const TOTAL = 12;
 const REPO = `${REPO_URL}/tree/main/${YEAR}`;
 const ROOT_README = '../README.md';
 const START = '<!-- progress:start -->';
@@ -17,7 +16,7 @@ export const stars = (day: number): number | null => {
 
 /** Rewrites the block between the progress markers in README.md from the day READMEs. */
 export const updateProgress = () => {
-	const days = Array.from({ length: TOTAL }, (_, i) => i + 1);
+	const days = Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1);
 	const done = days.filter(d => stars(d) === 2).length;
 	const list = days.map(d => {
 		const dd = String(d).padStart(2, '0');
@@ -29,13 +28,13 @@ export const updateProgress = () => {
 	const [head, rest] = readme.split(START);
 	const tail = rest?.split(END)[1];
 	if (head === undefined || tail === undefined) throw new Error('Progress markers missing in README.md');
-	writeFileSync('README.md', `${head}${START}\nCompleted: ${done}/${TOTAL}\n\n${list.join('\n')}\n${END}${tail}`);
+	writeFileSync('README.md', `${head}${START}\nCompleted: ${done}/${TOTAL_DAYS}\n\n${list.join('\n')}\n${END}${tail}`);
 
 	// keep the year's row in the root README table in sync
 	const root = readFileSync(ROOT_README, 'utf-8');
 	const row = new RegExp(`^\\| \\[${YEAR}\\]\\(.*$`, 'm');
-	const status = done === TOTAL ? '`completed`  ' : '`in progress`';
-	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${`${done}/${TOTAL}`.padEnd(10)} | ${done === TOTAL ? '✅' : '🏗️'}  |`;
+	const status = done === TOTAL_DAYS ? '`completed`  ' : '`in progress`';
+	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${`${done}/${TOTAL_DAYS}`.padEnd(10)} | ${done === TOTAL_DAYS ? '✅' : '🏗️'}  |`;
 	// a new year has no row yet: append it after the last year row
 	const lastRow = [...root.matchAll(/^\| \[\d{4}\]\(.*$/gm)].at(-1)?.[0];
 	const hasRow = row.test(root);

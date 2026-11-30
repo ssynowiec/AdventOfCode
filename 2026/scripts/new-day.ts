@@ -1,9 +1,9 @@
 // Usage: pnpm new <day>   -> creates "Day DD" with part files, test and empty data files
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { REPO_URL, YEAR } from './year';
+import { REPO_URL, TOTAL_DAYS, YEAR } from './year';
 
 const n = Number(process.argv[2]);
-if (!Number.isInteger(n) || n < 1 || n > 25) throw new Error('Usage: pnpm new <1-25>');
+if (!Number.isInteger(n) || n < 1 || n > TOTAL_DAYS) throw new Error(`Usage: pnpm new <1-${TOTAL_DAYS}>`);
 
 const dd = String(n).padStart(2, '0');
 const dir = `Day ${dd}`;
