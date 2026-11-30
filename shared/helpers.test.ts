@@ -1,5 +1,8 @@
 import { colsToRows } from './cols-to-rows';
-import { gcd, gcdAll, lcm, lcmAll } from './math';
+import { chunk } from './chunk';
+import { gcd, gcdAll, gcdBig, lcm, lcmAll, lcmAllBig, lcmBig } from './math';
+import { memoize } from './memoize';
+import { range } from './range';
 import { DIRS4, inBounds, neighbors, parseGrid } from './grid';
 import { sum } from './sum';
 
@@ -61,4 +64,44 @@ test('neighbors respects edges and diagonals', () => {
 	]);
 	expect(neighbors(g, [1, 1])).toHaveLength(DIRS4.length);
 	expect(neighbors(g, [1, 1], true)).toHaveLength(8);
+});
+
+test('range is [start, end)', () => {
+	expect(range(1, 4)).toEqual([1, 2, 3]);
+	expect(range(3, 3)).toEqual([]);
+	expect(range(5, 2)).toEqual([]);
+});
+
+test('chunk', () => {
+	expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+	expect(chunk([], 3)).toEqual([]);
+	expect(() => chunk([1], 0)).toThrow();
+});
+
+test('memoize caches per arguments and speeds up recursion', () => {
+	let calls = 0;
+	const add = memoize((a: number, b: number) => {
+		calls++;
+		return a + b;
+	});
+	expect([add(1, 2), add(1, 2), add(2, 1)]).toEqual([3, 3, 3]);
+	expect(calls).toBe(2);
+
+	const fib: (n: number) => number = memoize(n => (n < 2 ? n : fib(n - 1) + fib(n - 2)));
+	expect(fib(50)).toBe(12586269025);
+
+	const byKey = memoize(
+		(o: { id: number }) => o.id * 2,
+		o => String(o.id),
+	);
+	expect(byKey({ id: 4 })).toBe(8);
+});
+
+test('bigint gcd / lcm are exact beyond 2^53', () => {
+	expect(gcdBig(12n, 18n)).toBe(6n);
+	expect(lcmBig(4n, 6n)).toBe(12n);
+	expect(lcmBig(0n, 6n)).toBe(0n);
+	expect(lcmAllBig([2n, 3n, 4n, 5n])).toBe(60n);
+	const a = 9007199254740993n; // 2^53 + 1
+	expect(lcmBig(a, 2n)).toBe(a * 2n);
 });
