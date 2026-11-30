@@ -3,6 +3,7 @@ import { chunk } from './chunk';
 import { gcd, gcdAll, gcdBig, lcm, lcmAll, lcmAllBig, lcmBig } from './math';
 import { memoize } from './memoize';
 import { range } from './range';
+import { splitBlocks } from './split-blocks';
 import { DIRS4, inBounds, neighbors, parseGrid } from './grid';
 import { sum } from './sum';
 
@@ -104,4 +105,10 @@ test('bigint gcd / lcm are exact beyond 2^53', () => {
 	expect(lcmAllBig([2n, 3n, 4n, 5n])).toBe(60n);
 	const a = 9007199254740993n; // 2^53 + 1
 	expect(lcmBig(a, 2n)).toBe(a * 2n);
+});
+
+test('splitBlocks splits on empty lines', () => {
+	expect(splitBlocks(['a', '', 'b', 'c'])).toEqual([['a'], ['b', 'c']]);
+	expect(splitBlocks(['a', '', '', 'b', ''])).toEqual([['a'], ['b']]);
+	expect(splitBlocks([])).toEqual([]);
 });
