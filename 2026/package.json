@@ -12,7 +12,9 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"typecheck": "tsc --noEmit",
-		"new": "tsx scripts/new-day.ts"
+		"new": "tsx scripts/new-day.ts",
+		"check": "tsx scripts/check.ts",
+		"progress": "tsx scripts/update-progress.ts"
 	},
 	"keywords": ["adventofcode", "aoc", "aoc2026", "typescript"],
 	"author": "Stanisław Synowiec <stasyn1410@gmail.com> (https://ssynowiec.pl)",

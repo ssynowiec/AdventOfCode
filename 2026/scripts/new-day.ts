@@ -26,19 +26,17 @@ const test = `import { partOne } from './part-one';
 import { partTwo } from './part-two';
 
 const example = __dirname + '/test.data.txt';
-const input = __dirname + '/input.data.txt';
 
 describe('Day ${dd}', () => {
 	const expected1 = 0; // TODO: from the puzzle
 	test(\`Part 1 should return \${expected1}\`, () => {
 		expect(partOne(example)).toBe(expected1);
-		console.log('Part 1:', partOne(input));
 	});
 
-	const expected2 = 0; // TODO: from the puzzle
-	test.todo(\`Part 2 should return \${expected2}\`);
-	// test(..., () => { expect(partTwo(example)).toBe(expected2); console.log('Part 2:', partTwo(input)); });
-	void partTwo;
+	const expected2 = 0; // TODO: from the puzzle (revealed after part 1); \`pnpm check\` enables this test
+	test.skip(\`Part 2 should return \${expected2}\`, () => {
+		expect(partTwo(example)).toBe(expected2);
+	});
 });
 `;
 
