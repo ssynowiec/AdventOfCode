@@ -5,7 +5,7 @@
 <!-- progress:start -->
 Completed: 0/12
 
--   [Day 01](https://github.com/ssynowiec/AdventOfCode/tree/main/2026/Day%2001) ⭐
+-   Day 01
 -   Day 02
 -   Day 03
 -   Day 04
@@ -29,5 +29,7 @@ pnpm test         # run all tests
 pnpm test:watch
 pnpm typecheck
 ```
+
+Shared helpers (`readFile`, `parseGrid`, `neighbors`, `gcd`/`lcm`, `sum`, …) live in [`../shared`](../shared) and are imported as `@shared/<file>`. A new year only needs the `@shared` alias from `tsconfig.json` and `vitest.config.mts` copied over.
 
 Puzzle inputs (`input.data.txt`) are git-ignored.

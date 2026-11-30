@@ -9,7 +9,7 @@ const dir = `Day ${dd}`;
 if (existsSync(dir)) throw new Error(`${dir} already exists`);
 mkdirSync(dir);
 
-const part = (name: 'partOne' | 'partTwo') => `import { readFile } from '@/helpers/read-file';
+const part = (name: 'partOne' | 'partTwo') => `import { readFile } from '@shared/read-file';
 
 export const ${name} = (input: string): number => {
 	const data = readFile(input);
