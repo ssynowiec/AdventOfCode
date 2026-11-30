@@ -25,7 +25,10 @@ const results: { title: string; status: string }[] = JSON.parse(readFileSync(rep
 
 const main = async () => {
 	const rl = createInterface({ input: process.stdin, output: process.stdout });
-	for (const [part, file, label] of [[1, 'part-one', 'One'], [2, 'part-two', 'Two']] as const) {
+	for (const [part, file, label] of [
+		[1, 'part-one', 'One'],
+		[2, 'part-two', 'Two'],
+	] as const) {
 		if (!results.some(r => r.status === 'passed' && r.title.startsWith(`Part ${part} `))) continue;
 
 		let readme = readFileSync(readmePath, 'utf-8');

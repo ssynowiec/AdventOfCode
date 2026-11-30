@@ -1,0 +1,32 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"vcs": { "enabled": false },
+	"files": {
+		"includes": [
+			"Day */**/*.ts",
+			"scripts/**",
+			"*.ts",
+			"*.mts",
+			"*.json",
+			"../shared/**",
+			"!**/node_modules",
+			"!**/*.data.txt"
+		]
+	},
+	"formatter": { "indentStyle": "tab", "lineWidth": 120 },
+	"javascript": {
+		"formatter": { "quoteStyle": "single", "semicolons": "always", "arrowParentheses": "asNeeded" }
+	},
+	"assist": { "actions": { "source": { "organizeImports": "off" } } },
+	"overrides": [
+		{
+			"includes": ["Day */**"],
+			"linter": {
+				"rules": {
+					"style": { "useConst": "off" },
+					"correctness": { "noUnusedVariables": "off" }
+				}
+			}
+		}
+	]
+}

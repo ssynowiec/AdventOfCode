@@ -14,9 +14,16 @@
 		"typecheck": "tsc --noEmit",
 		"new": "tsx scripts/new-day.ts",
 		"check": "tsx scripts/check.ts",
-		"progress": "tsx scripts/update-progress.ts"
+		"progress": "tsx scripts/update-progress.ts",
+		"format": "biome format --write && cd ../shared && biome format --write --config-path=../2026",
+		"lint": "biome check && cd ../shared && biome check --config-path=../2026"
 	},
-	"keywords": ["adventofcode", "aoc", "aoc2026", "typescript"],
+	"keywords": [
+		"adventofcode",
+		"aoc",
+		"aoc2026",
+		"typescript"
+	],
 	"author": "Stanisław Synowiec <stasyn1410@gmail.com> (https://ssynowiec.pl)",
 	"license": "ISC",
 	"engines": {
@@ -25,6 +32,7 @@
 	},
 	"packageManager": "pnpm@10.22.0",
 	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
 		"@types/node": "^24.10.1",
 		"tsx": "^4.21.0",
 		"typescript": "^5.9.3",

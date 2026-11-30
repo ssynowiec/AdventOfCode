@@ -23,7 +23,7 @@ export const updateProgress = () => {
 		const dd = String(d).padStart(2, '0');
 		const s = stars(d);
 		if (s === null) return `-   Day ${dd}`;
-		return `-   ${s === 2 ? '✅ ' : ''}[Day ${dd}](${REPO}/Day%20${dd})${s ? ' ' + '⭐'.repeat(s) : ''}`;
+		return `-   ${s === 2 ? '✅ ' : ''}[Day ${dd}](${REPO}/Day%20${dd})${s ? ` ${'⭐'.repeat(s)}` : ''}`;
 	});
 	const readme = readFileSync('README.md', 'utf-8');
 	const [head, rest] = readme.split(START);
@@ -38,6 +38,7 @@ export const updateProgress = () => {
 	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${`${done}/${TOTAL}`.padEnd(10)} | ${done === TOTAL ? '✅' : '🏗️'}  |`;
 	// a new year has no row yet: append it after the last year row
 	const lastRow = [...root.matchAll(/^\| \[\d{4}\]\(.*$/gm)].at(-1)?.[0];
-	if (!row.test(root) && !lastRow) throw new Error('No year table found in root README.md');
-	writeFileSync(ROOT_README, row.test(root) ? root.replace(row, cells) : root.replace(lastRow!, `${lastRow}\n${cells}`));
+	const hasRow = row.test(root);
+	if (!hasRow && !lastRow) throw new Error('No year table found in root README.md');
+	writeFileSync(ROOT_README, hasRow ? root.replace(row, cells) : root.replace(lastRow ?? '', `${lastRow}\n${cells}`));
 };
