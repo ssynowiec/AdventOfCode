@@ -1,0 +1,31 @@
+{
+	"name": "advent-of-code-2026",
+	"version": "1.0.0",
+	"description": "Solutions for Advent of Code 2026 in TypeScript",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ssynowiec/AdventOfCode.git",
+		"directory": "2026"
+	},
+	"private": true,
+	"scripts": {
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"typecheck": "tsc --noEmit",
+		"new": "tsx scripts/new-day.ts"
+	},
+	"keywords": ["adventofcode", "aoc", "aoc2026", "typescript"],
+	"author": "Stanisław Synowiec <stasyn1410@gmail.com> (https://ssynowiec.pl)",
+	"license": "ISC",
+	"engines": {
+		"node": ">=24.11.1",
+		"pnpm": ">=10.22.0"
+	},
+	"packageManager": "pnpm@10.22.0",
+	"devDependencies": {
+		"@types/node": "^24.10.1",
+		"tsx": "^4.21.0",
+		"typescript": "^5.9.3",
+		"vitest": "^4.0.0"
+	}
+}
