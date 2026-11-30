@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { REPO_URL, YEAR } from './year';
 
 const TOTAL = 12;
-const REPO = 'https://github.com/ssynowiec/AdventOfCode/tree/main/2026';
+const REPO = `${REPO_URL}/tree/main/${YEAR}`;
 const ROOT_README = '../README.md';
 const START = '<!-- progress:start -->';
 const END = '<!-- progress:end -->';
@@ -32,9 +33,11 @@ export const updateProgress = () => {
 
 	// keep the year's row in the root README table in sync
 	const root = readFileSync(ROOT_README, 'utf-8');
-	const row = /^\| \[2026\]\(.*$/m;
-	if (!row.test(root)) throw new Error('2026 row missing in root README.md');
+	const row = new RegExp(`^\\| \\[${YEAR}\\]\\(.*$`, 'm');
 	const status = done === TOTAL ? '`completed`  ' : '`in progress`';
-	const cells = `| [2026](https://github.com/ssynowiec/AdventOfCode/tree/main/2026) | ${status}   | ${`${done}/${TOTAL}`.padEnd(10)} | ${done === TOTAL ? '✅' : '🏗️'}  |`;
-	writeFileSync(ROOT_README, root.replace(row, cells));
+	const cells = `| [${YEAR}](${REPO}) | ${status}   | ${`${done}/${TOTAL}`.padEnd(10)} | ${done === TOTAL ? '✅' : '🏗️'}  |`;
+	// a new year has no row yet: append it after the last year row
+	const lastRow = [...root.matchAll(/^\| \[\d{4}\]\(.*$/gm)].at(-1)?.[0];
+	if (!row.test(root) && !lastRow) throw new Error('No year table found in root README.md');
+	writeFileSync(ROOT_README, row.test(root) ? root.replace(row, cells) : root.replace(lastRow!, `${lastRow}\n${cells}`));
 };

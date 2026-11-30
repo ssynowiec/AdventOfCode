@@ -1,5 +1,6 @@
 // Usage: pnpm new <day>   -> creates "Day DD" with part files, test and empty data files
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { REPO_URL, YEAR } from './year';
 
 const n = Number(process.argv[2]);
 if (!Number.isInteger(n) || n < 1 || n > 25) throw new Error('Usage: pnpm new <1-25>');
@@ -42,12 +43,12 @@ describe('Day ${dd}', () => {
 
 const readme = `# --- Day ${dd}: ---
 
-## [Source](http://adventofcode.com/2026/day/${n})
+## [Source](http://adventofcode.com/${YEAR}/day/${n})
 
 | Name | Correctness |
 | :--- | :---------- |
-| [Part One](https://github.com/ssynowiec/AdventOfCode/blob/main/2026/Day%20${dd}/part-one.ts) | in progress... |
-| [Part Two](https://github.com/ssynowiec/AdventOfCode/blob/main/2026/Day%20${dd}/part-two.ts) | in progress... |
+| [Part One](${REPO_URL}/blob/main/${YEAR}/Day%20${dd}/part-one.ts) | in progress... |
+| [Part Two](${REPO_URL}/blob/main/${YEAR}/Day%20${dd}/part-two.ts) | in progress... |
 `;
 
 const files: Record<string, string> = {
