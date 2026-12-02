@@ -41,4 +41,4 @@ The pre-commit hook formats staged files and blocks the commit on lint errors it
 | [2023](https://github.com/ssynowiec/AdventOfCode/tree/main/2023) | `not completed` | 9/25 (38%) | ❌  |
 | [2024](https://github.com/ssynowiec/AdventOfCode/tree/main/2024) | `not completed` | 7/25 (28%) | ❌  |
 | [2025](https://github.com/ssynowiec/AdventOfCode/tree/main/2025) | `not completed` | 4/12 (33%) | ❌  |
-| [2026](https://github.com/ssynowiec/AdventOfCode/tree/main/2026) | `in progress`   | 0/12       | 🏗️  |
+| [2026](https://github.com/ssynowiec/AdventOfCode/tree/main/2026) | `in progress`   | 1/12       | 🏗️  |
